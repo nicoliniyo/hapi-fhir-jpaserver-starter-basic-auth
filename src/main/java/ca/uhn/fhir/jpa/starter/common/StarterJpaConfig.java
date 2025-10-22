@@ -516,6 +516,14 @@ public class StarterJpaConfig {
 			fhirServer.registerInterceptor(new UserRequestRetryVersionConflictsInterceptor());
 		}
 
+		// Add basic auth interceptor if enabled
+		if (appProperties.getBasicAuth()) {
+			fhirServer.registerInterceptor(
+				new BasicStaticAuthInterceptor(
+					appProperties.getBasicAuthUsername(),
+					appProperties.getBasicAuthPassword()));
+		}
+
 		// register custom providers
 		registerCustomProviders(fhirServer, appContext, appProperties.getCustomProviderClasses());
 

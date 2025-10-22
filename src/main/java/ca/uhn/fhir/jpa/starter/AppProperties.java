@@ -31,6 +31,9 @@ public class AppProperties {
 	private final Set<String> logical_urls = new HashSet<>();
 	private final List<String> custom_interceptor_classes = new ArrayList<>();
 	private final List<String> custom_provider_classes = new ArrayList<>();
+	private Boolean basicAuth = true;
+	private String basicAuthUsername;
+	private String basicAuthPassword;
 	private Boolean cr_enabled = false;
 	private Boolean ips_enabled = false;
 	private Boolean openapi_enabled = false;
@@ -720,6 +723,30 @@ public class AppProperties {
 	public void setUserRequestRetryVersionConflictsInterceptorEnabled(
 			Boolean userRequestRetryVersionConflictsInterceptorEnabled) {
 		this.userRequestRetryVersionConflictsInterceptorEnabled = userRequestRetryVersionConflictsInterceptorEnabled;
+	}
+	
+	public Boolean getBasicAuth() {
+		return basicAuth;
+	}
+
+	public void setBasicAuth(Boolean basicAuth) {
+		this.basicAuth = basicAuth;
+	}
+
+	public String getBasicAuthUsername() {
+		return basicAuthUsername;
+	}
+
+	public void setBasicAuthUsername(String basicAuthUsername) {
+		this.basicAuthUsername = basicAuthUsername;
+	}
+
+	public String getBasicAuthPassword() {
+		return basicAuthPassword;
+	}
+
+	public void setBasicAuthPassword(String basicAuthPassword) {
+		this.basicAuthPassword = basicAuthPassword;
 	}
 
 	public boolean getEnable_index_of_type() {
